@@ -44,35 +44,38 @@ class SetupScript {
     }
 
     /**
-     * Create admin user
+     * Create admin users
      */
     static async createAdminUser() {
         try {
-            // Delete any existing admin
-            await User.deleteMany({ email: 'admin@bootble.com' });
+            const adminAccounts = [
+                { name: 'Admin', email: 'admin@bootble.com', password: 'Admin@123' },
+                { name: 'SparkTech Admin', email: 'mail.sparktechai@gmail.com', password: 'Test@123' },
+            ];
+
+            await User.deleteMany({ email: { $in: adminAccounts.map((a) => a.email) } });
             logger.info('Deleted existing admin users');
 
-            // Create admin user
-            const admin = new User({
-                name: 'Admin',
-                email: 'admin@bootble.com',
-                password: 'Admin@123', // Change this in production!
-                role: 'admin',
-                isEmailVerified: true,
-                onboardingCompleted: true,
-                shiftType: 'rotating',
-                goalType: 'maintenance',
-                subscription: {
-                    plan: 'yearly',
-                    isActive: true,
-                    startDate: new Date(),
-                    endDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000), // 1 year
-                },
-            });
-
-            logger.info('Attempting to save admin user...');
-            await admin.save();
-            logger.info('Admin user created successfully');
+            for (const account of adminAccounts) {
+                const admin = new User({
+                    name: account.name,
+                    email: account.email,
+                    password: account.password, // Change this in production!
+                    role: 'admin',
+                    isEmailVerified: true,
+                    onboardingCompleted: true,
+                    shiftType: 'rotating',
+                    goalType: 'maintenance',
+                    subscription: {
+                        plan: 'yearly',
+                        isActive: true,
+                        startDate: new Date(),
+                        endDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000), // 1 year
+                    },
+                });
+                await admin.save();
+                logger.info(`Admin user created successfully: ${account.email}`);
+            }
         } catch (error) {
             throw new Error(`Failed to create admin user: ${error.message}`);
         }
