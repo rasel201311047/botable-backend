@@ -53,10 +53,17 @@ const allowedOrigins = (process.env.CORS_ORIGIN || '')
   .map(origin => origin.trim())
   .filter(Boolean);
 
+const isLocalOrigin = (origin) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+
 app.use(cors({
   origin: (origin, callback) => {
     if (!origin) return callback(null, true);
-    if (process.env.NODE_ENV !== 'production' || allowedOrigins.includes(origin)) {
+    if (
+      process.env.NODE_ENV !== 'production' ||
+      allowedOrigins.includes('*') ||
+      allowedOrigins.includes(origin) ||
+      isLocalOrigin(origin)
+    ) {
       return callback(null, true);
     }
     return callback(new Error('CORS not allowed'), false);
