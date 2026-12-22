@@ -17,7 +17,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"name\": \"John Doe\",\r\n  \"email\": \"dev.mhakash@gmail.com\",\r\n  \"password\": \"Password123\",\r\n  \"confirmPassword\": \"Password123\"\r\n}",
+              "raw": "{\r\n  \"name\": \"John Doe\",\r\n  \"email\": \"user@example.com\",\r\n  \"password\": \"Password123\",\r\n  \"confirmPassword\": \"Password123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -116,7 +116,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"dev.mhakash@gmail.com\",\r\n  \"password\": \"NewPassword123\"\r\n}",
+              "raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"password\": \"NewPassword123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -149,7 +149,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"dev.mhakash@gmail.com\",\r\n  \"otp\": \"690458\"\r\n}",
+              "raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"otp\": \"690458\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -182,7 +182,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"dev.mhakash@gmail.com\"\r\n}",
+              "raw": "{\r\n  \"email\": \"user@example.com\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -215,7 +215,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"dev.mhakash@gmail.com\",\r\n  \"otp\": \"246312\",\r\n  \"newPassword\": \"NewPassword123\",\r\n  \"confirmPassword\": \"NewPassword123\"\r\n}",
+              "raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"otp\": \"246312\",\r\n  \"newPassword\": \"NewPassword123\",\r\n  \"confirmPassword\": \"NewPassword123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -251,7 +251,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"dev.mhakash@gmail.com\",\r\n  \"otp\": \"246312\",\r\n  \"newPassword\": \"NewPassword123\",\r\n  \"confirmPassword\": \"NewPassword123\"\r\n}",
+              "raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"otp\": \"246312\",\r\n  \"newPassword\": \"NewPassword123\",\r\n  \"confirmPassword\": \"NewPassword123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -468,7 +468,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"dev.mhakash@gmail.com\",\r\n  \"otp\": \"246312\",\r\n  \"newPassword\": \"NewPassword123\",\r\n  \"confirmPassword\": \"NewPassword123\"\r\n}"
+              "raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"otp\": \"246312\",\r\n  \"newPassword\": \"NewPassword123\",\r\n  \"confirmPassword\": \"NewPassword123\"\r\n}"
             },
             "url": {
               "raw": "{{BaseURL}}/users/profile",
@@ -2564,7 +2564,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"Admin@123\"\r\n}"
+                  "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"<admin-password>\"\r\n}"
                 },
                 "url": {
                   "raw": "{{BaseURL}}/admin/subscription-plans",
@@ -2888,7 +2888,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"Admin@123\"\r\n}",
+                  "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"<admin-password>\"\r\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3420,7 +3420,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"Admin@123\"\r\n}"
+              "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"<admin-password>\"\r\n}"
             },
             "url": {
               "raw": "{{BaseURL}}/admin/revenue?period=month",
@@ -3457,7 +3457,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"Admin@123\"\r\n}"
+              "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"<admin-password>\"\r\n}"
             },
             "url": {
               "raw": "{{BaseURL}}/admin/analytics/overview",
@@ -3489,7 +3489,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"Admin@123\"\r\n}"
+              "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"<admin-password>\"\r\n}"
             },
             "url": {
               "raw": "{{BaseURL}}/admin/analytics/usage?startDate=2024-01-01&endDate=2024-01-20",
@@ -3531,7 +3531,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"Admin@123\"\r\n}"
+              "raw": "{\r\n  \"email\": \"admin@bootble.com\",\r\n  \"password\": \"<admin-password>\"\r\n}"
             },
             "url": {
               "raw": "{{BaseURL}}/admin/settings",

@@ -1,33 +1,27 @@
-+32
--31
-Lines changed: 32 additions & 31 deletions
-Original file line number	Original file line	Diff line number	Diff line change
-@@ -1,31 +1,32 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# dependencies / build
 node_modules
 dist
-dist-ssr
-*.local
-# Editor directories and files
+
+# secrets & local config
+!.env.example
+service-account.json
+*.pem
+*.key
+
+# runtime data
+logs
+*.log
+uploads/
+
+# editor / OS
 .idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.env
-package-lock.json
-pnpm-lock.yaml
-bun.lock
-yarn.lock
+
+# local dev scratch
+scratch/
+test-schedule.js
+test-workout-data.json
+test-notification-client.html
+TEST_COMMANDS.sh
 branch_structure.json
-.gitignore
-service-account.json
+config.bat

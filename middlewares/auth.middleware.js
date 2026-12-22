@@ -61,7 +61,7 @@ const protect = async (req, res, next) => {
       '/change-email',
       '/logout'
     ];
-    const isAllowed = allowedUnverifiedRoutes.some(route => req.originalUrl.includes(route));
+    const isAllowed = allowedUnverifiedRoutes.some(route => req.originalUrl.split('?')[0] === `/api/auth${route}`);
     if (!user.isEmailVerified && !isAllowed) {
       return res.status(403).json({
         status: 'error',

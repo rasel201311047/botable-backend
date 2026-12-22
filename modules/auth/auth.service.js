@@ -140,23 +140,26 @@ class AuthService {
         throw new Error('No valid OTP found. Please login again.');
       }
 
-      // Check attempts
-      if (otpRecord.attempts >= 3) {
+      // Burn an attempt atomically first, so parallel guesses cannot exceed the cap
+      const claimed = await OTP.findOneAndUpdate(
+        { _id: otpRecord._id, isUsed: false, attempts: { $lt: 3 } },
+        { $inc: { attempts: 1 } },
+      );
+      if (!claimed) {
         throw new Error('Too many failed attempts. Please login again.');
       }
 
       // Verify OTP
       const isValid = verifyOTP(otp, email, otpRecord.expiresAt, otpRecord.hash);
       if (!isValid) {
-        // Increment attempts
-        otpRecord.attempts += 1;
-        await otpRecord.save();
         throw new Error('Invalid OTP');
       }
 
-      // Mark OTP as used
-      otpRecord.isUsed = true;
-      await otpRecord.save();
+      // Mark OTP as used (atomic: a code can only be consumed once)
+      const used = await OTP.updateOne({ _id: otpRecord._id, isUsed: false }, { isUsed: true });
+      if (!used.modifiedCount) {
+        throw new Error('No valid OTP found. Please login again.');
+      }
 
       // Find user and complete login
       const user = await User.findOne({ email });
@@ -206,7 +209,6 @@ class AuthService {
       // Save OTP to database
       await OTP.create({
         email,
-        otp,
         hash,
         type: 'email_verification',
         expiresAt,
@@ -241,8 +243,12 @@ class AuthService {
         throw new Error('Invalid or expired verification code');
       }
 
-      // Check attempts
-      if (otpRecord.attempts >= 3) {
+      // Burn an attempt atomically first, so parallel guesses cannot exceed the cap
+      const claimed = await OTP.findOneAndUpdate(
+        { _id: otpRecord._id, isUsed: false, attempts: { $lt: 3 } },
+        { $inc: { attempts: 1 } },
+      );
+      if (!claimed) {
         throw new Error('Too many attempts. Please request new OTP');
       }
 
@@ -250,14 +256,14 @@ class AuthService {
       const isValid = verifyOTP(otp, email, otpRecord.expiresAt, otpRecord.hash);
 
       if (!isValid) {
-        otpRecord.attempts += 1;
-        await otpRecord.save();
         throw new Error('Wrong code. Please try again.');
       }
 
-      // Mark OTP as used
-      otpRecord.isUsed = true;
-      await otpRecord.save();
+      // Mark OTP as used (atomic: a code can only be consumed once)
+      const used = await OTP.updateOne({ _id: otpRecord._id, isUsed: false }, { isUsed: true });
+      if (!used.modifiedCount) {
+        throw new Error('Invalid or expired verification code');
+      }
 
       // Update user email verification status only for email_verification type
       if (otpRecord.type === 'email_verification') {
@@ -311,7 +317,6 @@ class AuthService {
       // Save OTP to database
       await OTP.create({
         email,
-        otp,
         hash,
         type: 'password_reset',
         expiresAt,
@@ -406,26 +411,8 @@ class AuthService {
    */
   static async updateProfile(userId, updateData) {
     try {
-      // Remove sensitive fields
-      delete updateData.password;
-      delete updateData.email;
-      delete updateData.role;
-
-      const validation = validateProfile(updateData);
-      if (!validation.valid) {
-        throw new Error(validation.errors.join('. '));
-      }
-
-      const user = await User.findByIdAndUpdate(userId, updateData, {
-        returnDocument: 'after',
-        runValidators: true,
-      });
-
-      if (!user) {
-        throw new Error('User not found');
-      }
-
-      return user;
+      // Whitelisted fields only (never subscription / role / lock state)
+      return await require('../user/user.service').updateProfile(userId, updateData);
     } catch (error) {
       logger.error(`Update profile error: ${error.message}`);
       throw error;
@@ -531,7 +518,6 @@ class AuthService {
 
       await OTP.create({
         email,
-        otp,
         hash,
         type: 'email_verification',
         expiresAt,

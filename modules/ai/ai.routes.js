@@ -38,8 +38,9 @@ router.get('/history', protect, AIController.getChatHistory);
 // ---------------------------------------------------------
 // NEW AI ENGINE ENDPOINTS (Ported from Python FastAPI app)
 // ---------------------------------------------------------
-router.post('/analyze', protect, AIController.analyze);
-router.post('/progress/checkin', protect, AIController.progressCheckin);
-router.get('/progress/:userId', protect, AIController.analyzeProgressHistory);
+const engineLimiter = perUserLimiter(20, 'Too many requests. Please try again in a few minutes.');
+router.post('/analyze', requireSubscription, engineLimiter, AIController.analyze);
+router.post('/progress/checkin', requireSubscription, engineLimiter, AIController.progressCheckin);
+router.get('/progress/:userId', engineLimiter, AIController.analyzeProgressHistory);
 
 module.exports = router;

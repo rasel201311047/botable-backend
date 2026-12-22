@@ -48,9 +48,13 @@ class SetupScript {
      */
     static async createAdminUser() {
         try {
+            const adminPassword = process.env.ADMIN_PASSWORD;
+            if (!adminPassword || adminPassword.length < 12) {
+                throw new Error('Set ADMIN_PASSWORD (min 12 chars) in the environment before running setup');
+            }
             const adminAccounts = [
-                { name: 'Admin', email: 'admin@bootble.com', password: 'Admin@123' },
-                { name: 'SparkTech Admin', email: 'mail.sparktechai@gmail.com', password: 'Test@123' },
+                { name: 'Admin', email: 'admin@bootble.com', password: adminPassword },
+                { name: 'SparkTech Admin', email: 'mail.sparktechai@gmail.com', password: adminPassword },
             ];
 
             await User.deleteMany({ email: { $in: adminAccounts.map((a) => a.email) } });
