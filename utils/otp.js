@@ -5,7 +5,7 @@ const crypto = require('crypto');
  * @returns {string} 6-digit OTP
  */
 const generateOTP = () => {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return crypto.randomInt(100000, 1000000).toString();
 };
 
 /**
@@ -46,7 +46,7 @@ const verifyOTP = (otp, email, expiresAt, hash) => {
  */
 const getOTPExpiration = () => {
   const expires = new Date();
-  expires.setMinutes(expires.getMinutes() + parseInt(process.env.OTP_EXPIRE_MINUTES) || 10);
+  expires.setMinutes(expires.getMinutes() + (parseInt(process.env.OTP_EXPIRE_MINUTES) || 10));
   return expires;
 };
 

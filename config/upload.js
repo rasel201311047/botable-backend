@@ -52,7 +52,7 @@ const upload = multer({
 const workoutUpload = multer({
   storage: workoutStorage,
   limits: {
-    fileSize: 100 * 1024 * 1024 // 100MB limit for workout files (images + videos)
+    fileSize: 25 * 1024 * 1024 // 25MB limit (files are buffered in memory)
   },
   fileFilter: workoutFileFilter
 });

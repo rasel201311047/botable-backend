@@ -449,6 +449,9 @@ class NutritionService {
         throw new Error('Not authorized to update this meal');
       }
 
+      delete updateData.userId;
+      delete updateData._id;
+
       // Calculate nutrition changes if quantity changed
       let nutritionDelta = { calories: 0, protein: 0, carbs: 0, fat: 0 };
 

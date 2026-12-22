@@ -186,6 +186,7 @@ class AdminUsersController {
       // Remove sensitive fields
       delete updateData.password;
       delete updateData.email; // Email should be changed via separate process
+      for (const f of ['role', 'passwordVersion', 'failedLoginAttempts', 'lockedUntil', 'subscription']) delete updateData[f];
 
       const user = await User.findByIdAndUpdate(id, updateData, {
         returnDocument: 'after',

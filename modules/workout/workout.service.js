@@ -163,8 +163,8 @@ class WorkoutService {
         throw new Error('Workout not found');
       }
 
-      // Check ownership (only allow updating user's own workouts)
-      if (workout.userId && workout.userId.toString() !== userId.toString()) {
+      // Check ownership (only allow updating user's own workouts; shared ones are admin-managed)
+      if (!workout.userId || workout.userId.toString() !== userId.toString()) {
         throw new Error('Not authorized to update this workout');
       }
 
@@ -217,8 +217,8 @@ class WorkoutService {
         throw new Error('Workout not found');
       }
 
-      // Check ownership (only allow deleting user's own workouts)
-      if (workout.userId && workout.userId.toString() !== userId.toString()) {
+      // Check ownership (only allow deleting user's own workouts; shared ones are admin-managed)
+      if (!workout.userId || workout.userId.toString() !== userId.toString()) {
         throw new Error('Not authorized to delete this workout');
       }
 
@@ -435,6 +435,9 @@ class WorkoutService {
       if (log.userId.toString() !== userId.toString()) {
         throw new Error('Not authorized to update this workout log');
       }
+
+      delete updateData.userId;
+      delete updateData._id;
 
       const nextCompleted =
         updateData.completed !== undefined ? Boolean(updateData.completed) : Boolean(log.completed);

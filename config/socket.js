@@ -10,7 +10,7 @@ let io;
  */
 const init = (server) => {
   io = socketIO(server, {
-    origin: "*",
+    cors: { origin: (process.env.CORS_ORIGIN || '').split(',').map(o => o.trim()).filter(o => o && o !== '*') },
     transports: ['websocket', 'polling']
   });
 
@@ -61,21 +61,22 @@ const init = (server) => {
     }
 
     // Handle real-time events
+    // Clients may only manage rooms they own; `user:<id>` and `admin` are joined server-side
     socket.on('join_room', (room) => {
+      if (typeof room !== 'string' || !room.startsWith(`user:${socket.user.id}:`)) return;
       socket.join(room);
-      logger.info(`User ${socket.user.email} joined room: ${room}`);
     });
 
     socket.on('leave_room', (room) => {
+      if (typeof room !== 'string' || !room.startsWith(`user:${socket.user.id}:`)) return;
       socket.leave(room);
-      logger.info(`User ${socket.user.email} left room: ${room}`);
     });
 
     socket.on('user_activity', (data) => {
       // Broadcast user activity to admin room
       socket.to('admin').emit('user_activity_update', {
         userId: socket.user.id,
-        activity: data.activity,
+        activity: data?.activity,
         timestamp: new Date()
       });
     });

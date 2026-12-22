@@ -118,10 +118,12 @@ class SubscriptionService {
 
       // Check if free trial is expired
       const isTrialExpired = this.isTrialExpired(user);
+      const { plan, endDate } = user.subscription;
+      const isPaidExpired = plan !== 'free' && !!endDate && endDate < new Date();
 
       return {
         plan: user.subscription.plan,
-        isActive: user.subscription.isActive && !isTrialExpired,
+        isActive: user.subscription.isActive && !isTrialExpired && !isPaidExpired,
         startDate: user.subscription.startDate,
         endDate: user.subscription.endDate,
         trialExpired: isTrialExpired,
@@ -206,6 +208,11 @@ class SubscriptionService {
         throw new Error('Checkout session not found');
       }
 
+      // The session must belong to this user's Stripe customer (stops replaying someone else's session)
+      if (!session.customer || session.customer !== user.subscription.stripeCustomerId) {
+        throw new Error('Checkout session does not belong to this account');
+      }
+
       // Verify payment status
       if (session.payment_status !== 'paid') {
         throw new Error('Payment was not completed');
@@ -217,6 +224,9 @@ class SubscriptionService {
 
       if (!stripeSubscription) {
         throw new Error('Stripe subscription not found');
+      }
+      if (!['active', 'trialing'].includes(stripeSubscription.status)) {
+        throw new Error('Subscription is not active');
       }
 
       // Determine plan from price
@@ -480,6 +490,7 @@ class SubscriptionService {
       logger.info(`Updated subscription for user ${user._id}: ${status}`);
     } catch (error) {
       logger.error(`Update subscription from webhook error: ${error.message}`);
+      throw error; // non-2xx makes Stripe retry
     }
   }
 

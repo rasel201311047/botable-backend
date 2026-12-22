@@ -310,7 +310,7 @@ class AIController {
      */
     static async analyzeProgressHistory(req, res, next) {
         try {
-            const targetUserId = req.params.userId || req.user.id;
+            const targetUserId = req.user.id; // never trust :userId from the URL
             const profileSnaps = await AIProgressSnapshot.find({ userId: targetUserId }).sort({ createdAt: 1 });
             
             if (profileSnaps.length === 0) {
